@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная 10 — jQuery</title>
+    <!-- Подключаем jQuery через CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        ul { padding-left: 20px; }
+        li { padding: 4px 8px; margin: 2px 0; }
+        .error { border: 2px solid red; }
+        #greeting { margin-top: 15px; font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= ЗАДАНИЕ 1 ================= -->
+    <h2 id="page-heading">Список дел</h2>
+    <ul id="todo-list">
+        <li>Пункт 1</li>
+        <li>Пункт 2</li>
+        <li>Пункт 3</li>
+        <li>Пункт 4</li>
+    </ul>
+    <button id="btn-task1">Выполнить действия</button>
+
+    <hr>
+
+    <!-- ================= ЗАДАНИЕ 2 ================= -->
+    <h2>Форма обратной связи</h2>
+    <form id="my-form">
+        <label>
+            Имя:
+            <input type="text" id="name-input" placeholder="Введите имя">
+        </label>
+        <br><br>
+        <label>
+            Пароль:
+            <input type="password" id="pass-input" placeholder="Введите пароль">
+        </label>
+        <br><br>
+        <button type="submit" id="submit-btn">Отправить</button>
+    </form>
+
+    <div id="greeting"></div>
+
+    <script>
+        $(document).ready(function () {
+
+            // ---------- ЗАДАНИЕ 1 ----------
+            $('#btn-task1').on('click', function () {
+                // 1. Изменить текст заголовка страницы
+                $('#page-heading').text('Список дел (обновлено)');
+                // Также можно поменять title документа:
+                document.title = 'Список дел (обновлено)';
+
+                // 2. Четные элементы — серые, нечетные — белые
+                // В jQuery :even / :odd работают с 0-индексацией.
+                // Пользовательские "четные/нечетные" обычно считают с 1,
+                // но для наглядности используем :even (1-й, 3-й...) — серый,
+                // :odd (2-й, 4-й...) — белый.
+                $('#todo-list li:even').css('background-color', 'gray');
+                $('#todo-list li:odd').css('background-color', 'white');
+
+                // 3. Добавить новый пункт в конец списка
+                $('#todo-list').append('<li>Изучить jQuery</li>');
+            });
+
+            // ---------- ЗАДАНИЕ 2 ----------
+            // Проверка при потере фокуса (blur)
+            $('#name-input').on('blur', function () {
+                if ($(this).val().trim() === '') {
+                    $(this).addClass('error');
+                } else {
+                    $(this).removeClass('error');
+                }
+            });
+
+            // Отправка формы без перезагрузки
+            $('#my-form').on('submit', function (event) {
+                event.preventDefault(); // отменяем перезагрузку
+
+                const name = $('#name-input').val().trim();
+                if (name === '') {
+                    $('#greeting').text('Введите имя!').css('color', 'red');
+                    $('#name-input').addClass('error');
+                } else {
+                    $('#greeting')
+                        .text('Привет, ' + name + '!')
+                        .css('color', 'green');
+                    $('#name-input').removeClass('error');
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
